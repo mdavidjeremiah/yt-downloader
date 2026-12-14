@@ -1,0 +1,6 @@
+fastapi>=0.110
+uvicorn[standard]>=0.29
+jinja2>=3.1
+# The [default] extra pulls in yt-dlp's recommended helpers. Keep yt-dlp current:
+#   pip install -U "yt-dlp[default]"
+yt-dlp[default]

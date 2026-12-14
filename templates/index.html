@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>YouTube downloader</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/styles.css?v={{ asset_v }}">
+</head>
+<body>
+  <div id="banner" class="banner" role="alert" hidden></div>
+
+  <main class="shell">
+    <header class="masthead">
+      <h1>Save YouTube videos and playlists</h1>
+      <p class="lede">Paste a link, choose what to keep, and download it as MP4 up to 1080p, or as audio only.</p>
+    </header>
+
+    <form id="url-form" class="urlbar" novalidate>
+      <label class="sr-only" for="url-input">YouTube link</label>
+      <input id="url-input" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false"
+             placeholder="Paste a video or playlist link" aria-describedby="form-error">
+      <button id="fetch-btn" type="submit" class="btn primary">Get details</button>
+    </form>
+
+    <label id="single-only-row" class="check-row" hidden>
+      <input id="single-only" type="checkbox">
+      <span>This link also points to a playlist. Download only this video.</span>
+    </label>
+    <p id="form-error" class="error-text" role="alert" hidden></p>
+    <noscript><p class="error-text">This page needs JavaScript to run.</p></noscript>
+
+    <section id="result" class="result" aria-live="polite" hidden>
+      <div class="summary">
+        <img id="summary-thumb" class="summary-thumb" alt="" width="240" height="135">
+        <div class="summary-text">
+          <h2 id="summary-title"></h2>
+          <p id="summary-meta" class="meta"></p>
+        </div>
+      </div>
+
+      <div class="options">
+        <div class="field">
+          <label for="mode">Format</label>
+          <select id="mode">
+            <option value="video">MP4 (video + audio)</option>
+            <option value="mp3">MP3 (audio only)</option>
+            <option value="m4a">M4A (audio only)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="quality">Resolution</label>
+          <select id="quality">
+            <option value="1080">1080p</option>
+            <option value="720">720p</option>
+            <option value="480">480p</option>
+            <option value="360">360p</option>
+          </select>
+        </div>
+      </div>
+      <p id="quality-hint" class="hint" hidden></p>
+
+      <div id="list-toolbar" class="listbar" hidden>
+        <div class="listbar-actions">
+          <button type="button" id="select-all" class="btn ghost small">Select all</button>
+          <button type="button" id="select-none" class="btn ghost small">Deselect all</button>
+        </div>
+        <p id="sel-count" class="meta"></p>
+      </div>
+      <p id="list-notice" class="hint" hidden></p>
+
+      <ul id="items" class="items"></ul>
+
+      <div class="actionbar">
+        <div id="overall" class="overall" hidden>
+          <div class="overall-top">
+            <strong id="overall-label">Starting…</strong>
+            <span id="overall-pct">0%</span>
+          </div>
+          <div id="overall-bar" class="bar big" role="progressbar" aria-valuemin="0" aria-valuemax="100"
+               aria-valuenow="0" aria-labelledby="overall-label">
+            <span id="overall-fill" class="bar-fill"></span>
+          </div>
+          <p id="overall-detail" class="hint"></p>
+        </div>
+
+        <p id="job-error" class="error-text" role="alert" hidden></p>
+
+        <div class="actions">
+          <button type="button" id="download-btn" class="btn primary large">Download</button>
+          <button type="button" id="cancel-btn" class="btn ghost" hidden>Cancel</button>
+          <a id="save-link" class="btn primary large" href="#" hidden>Save file</a>
+          <button type="button" id="reset-btn" class="btn ghost" hidden>Change selection</button>
+          <button type="button" id="new-btn" class="btn ghost" hidden>Download something else</button>
+        </div>
+      </div>
+    </section>
+
+    <footer class="foot">
+      <p>Only download content you have the right to save. Files are deleted from the server automatically.</p>
+      <p>yt-dlp <span id="version">…</span></p>
+    </footer>
+  </main>
+
+  <template id="item-template">
+    <li class="item">
+      <label class="item-pick">
+        <input type="checkbox" class="item-check">
+        <span class="item-index"></span>
+      </label>
+      <img class="item-thumb" alt="" width="120" height="68" loading="lazy">
+      <div class="item-body">
+        <div class="item-title"></div>
+        <div class="item-meta"></div>
+        <div class="item-progress" hidden>
+          <div class="bar"><span class="bar-fill"></span></div>
+          <div class="item-status"></div>
+        </div>
+      </div>
+    </li>
+  </template>
+
+  <script src="/static/app.js?v={{ asset_v }}"></script>
+</body>
+</html>
